@@ -1,0 +1,45 @@
+# .NET / Visual Studio
+bin/
+obj/
+*.user
+*.suo
+*.userprefs
+*.lock.json
+*.swp
+.vs/
+.vscode/
+.idea/
+*.DotSettings
+*.cache
+TestResults/
+*.received.*
+artifacts/
+
+# Build output
+publish/
+out/
+[Dd]ebug/
+[Rr]elease/
+
+# Rider
+*.sln.iml
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# NuGet
+*.nupkg
+*.snupkg
+.nuget/
+
+# Local config / secrets
+appsettings.Local.json
+*.local.json
+.env
+.env.*

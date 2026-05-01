@@ -123,6 +123,25 @@ dotnet publish src/SnapForge/SnapForge.csproj -c Release -r win-x64 --self-conta
 
 CI builds both self-contained and framework-dependent artifacts; see `.github/workflows/ci.yml`.
 
+### Building the installer locally
+The installer is an [Inno Setup](https://jrsoftware.org/isinfo.php) bundle compiled from `installer/snapforge.iss`. With Inno Setup 6 installed:
+
+```powershell
+dotnet publish src/SnapForge/SnapForge.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish\win-x64
+& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DAppVersion=0.1.0 /DSourceDir=publish\win-x64 installer\snapforge.iss
+```
+
+`SnapForge-Setup-0.1.0.exe` lands in `artifacts\`. CI publishes the installer and a portable `.zip` to **GitHub Releases** whenever a `v*` tag is pushed (see `.github/workflows/release.yml`).
+
+## Installing
+
+Grab the latest installer from [Releases](https://github.com/miksik454/snapforge/releases):
+
+- **`SnapForge-Setup-X.Y.Z.exe`** — recommended. Adds Start Menu shortcuts, an uninstaller, and an optional "launch at sign-in" checkbox.
+- **`SnapForge-X.Y.Z-portable.zip`** — extract anywhere and run `SnapForge.exe`.
+
+Both bundles are self-contained — no separate .NET install is required. Windows 10 1809+ / Windows 11, x64.
+
 ## Configuration
 
 Settings live in `%APPDATA%\SnapForge\settings.json` and can be edited directly or via the in-app **Settings** dialog.

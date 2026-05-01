@@ -1,0 +1,78 @@
+<Window x:Class="SnapForge.Views.AnnotationEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SnapForge — Editor"
+        Style="{StaticResource DefaultWindow}"
+        Width="1100"
+        Height="720"
+        WindowStartupLocation="CenterScreen"
+        MinWidth="700"
+        MinHeight="480"
+        Closing="OnClosing"
+        KeyDown="OnKeyDown">
+
+    <DockPanel LastChildFill="True">
+
+        <!-- Toolbar -->
+        <Border DockPanel.Dock="Top" Background="{StaticResource SurfaceBrush}" Padding="8" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
+            <StackPanel Orientation="Horizontal">
+                <ToggleButton x:Name="ToolSelect" Style="{StaticResource ToolButton}" ToolTip="Select (V)" Content="↘" />
+                <ToggleButton x:Name="ToolRectangle" Style="{StaticResource ToolButton}" ToolTip="Rectangle (R)" Content="▭" />
+                <ToggleButton x:Name="ToolEllipse" Style="{StaticResource ToolButton}" ToolTip="Ellipse (E)" Content="◯" />
+                <ToggleButton x:Name="ToolArrow" Style="{StaticResource ToolButton}" ToolTip="Arrow (A)" Content="→" />
+                <ToggleButton x:Name="ToolLine" Style="{StaticResource ToolButton}" ToolTip="Line (L)" Content="／" />
+                <ToggleButton x:Name="ToolPen" Style="{StaticResource ToolButton}" ToolTip="Pen (P)" Content="✏" />
+                <ToggleButton x:Name="ToolHighlighter" Style="{StaticResource ToolButton}" ToolTip="Highlighter (H)" Content="▰" />
+                <ToggleButton x:Name="ToolText" Style="{StaticResource ToolButton}" ToolTip="Text (T)" Content="T" />
+                <ToggleButton x:Name="ToolCounter" Style="{StaticResource ToolButton}" ToolTip="Numbered marker (N)" Content="①" />
+                <ToggleButton x:Name="ToolBlur" Style="{StaticResource ToolButton}" ToolTip="Blur (B)" Content="◼" />
+                <ToggleButton x:Name="ToolCrop" Style="{StaticResource ToolButton}" ToolTip="Crop (C)" Content="✂" />
+
+                <Separator Margin="8,0" />
+
+                <Button Style="{StaticResource SecondaryButton}" Margin="0,0,4,0" Click="OnUndo" ToolTip="Undo (Ctrl+Z)" Content="Undo" />
+                <Button Style="{StaticResource SecondaryButton}" Margin="0,0,4,0" Click="OnRedo" ToolTip="Redo (Ctrl+Y)" Content="Redo" />
+                <Button Style="{StaticResource SecondaryButton}" Margin="0,0,4,0" Click="OnClear" Content="Clear" />
+
+                <Separator Margin="8,0" />
+
+                <TextBlock Text="Color:" VerticalAlignment="Center" Margin="0,0,6,0" />
+                <Border x:Name="ColorSwatch" Width="28" Height="20" Background="#FF0000" BorderBrush="#3F3F3F" BorderThickness="1" CornerRadius="3" Cursor="Hand" MouseLeftButtonDown="OnColorClick" />
+
+                <TextBlock Text="Stroke:" VerticalAlignment="Center" Margin="12,0,6,0" />
+                <ComboBox x:Name="StrokeWidth" Width="60" SelectedIndex="1">
+                    <ComboBoxItem>1</ComboBoxItem>
+                    <ComboBoxItem>2</ComboBoxItem>
+                    <ComboBoxItem>3</ComboBoxItem>
+                    <ComboBoxItem>4</ComboBoxItem>
+                    <ComboBoxItem>6</ComboBoxItem>
+                    <ComboBoxItem>10</ComboBoxItem>
+                </ComboBox>
+            </StackPanel>
+        </Border>
+
+        <!-- Bottom action bar -->
+        <Border DockPanel.Dock="Bottom" Background="{StaticResource SurfaceBrush}" Padding="8" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0">
+            <DockPanel LastChildFill="False">
+                <TextBlock x:Name="StatusText" Foreground="{StaticResource MutedForegroundBrush}" VerticalAlignment="Center" />
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Click="OnCancel" Content="Cancel" />
+                    <Button Style="{StaticResource PrimaryButton}" Click="OnAccept" Content="Done" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Canvas area -->
+        <ScrollViewer x:Name="ScrollHost" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Background="#101010">
+            <Grid x:Name="CanvasContainer" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24">
+                <Image x:Name="BaseImage" />
+                <Canvas x:Name="EditorCanvas"
+                        Background="Transparent"
+                        MouseLeftButtonDown="OnCanvasMouseDown"
+                        MouseMove="OnCanvasMouseMove"
+                        MouseLeftButtonUp="OnCanvasMouseUp" />
+            </Grid>
+        </ScrollViewer>
+
+    </DockPanel>
+</Window>
