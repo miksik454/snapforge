@@ -150,7 +150,6 @@ public partial class SettingsWindow : Window
         {
             ApplyToSettings(_editing);
             await _settingsStore.SaveAsync(_editing).ConfigureAwait(true);
-            DialogResult = true;
             Close();
         }
         catch (Exception ex)
@@ -162,7 +161,6 @@ public partial class SettingsWindow : Window
 
     private void OnCancel(object sender, RoutedEventArgs e)
     {
-        DialogResult = false;
         Close();
     }
 }

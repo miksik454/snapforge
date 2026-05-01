@@ -24,9 +24,8 @@ internal static class WindowEnumerator
                 }
 
                 // Skip cloaked windows (e.g. UWP shell windows that aren't really shown).
-                int cloaked = 0;
-                _ = DwmGetWindowAttribute(hWnd, DWMWA_CLOAKED, out var dummy, sizeof(int));
-                if (cloaked != 0)
+                if (DwmGetWindowAttributeInt(hWnd, DWMWA_CLOAKED, out int cloaked, sizeof(int)) == 0
+                    && cloaked != 0)
                 {
                     return true;
                 }

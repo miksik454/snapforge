@@ -384,12 +384,18 @@ public partial class AnnotationEditorWindow : Window
     private void OnKeyDown(object sender, KeyEventArgs e)
     {
         bool ctrl = (Keyboard.Modifiers & ModifierKeys.Control) == ModifierKeys.Control;
-        if (ctrl && e.Key == Key.Z)
+        bool shift = (Keyboard.Modifiers & ModifierKeys.Shift) == ModifierKeys.Shift;
+        if (ctrl && shift && e.Key == Key.Z)
+        {
+            RedoOne();
+            e.Handled = true;
+        }
+        else if (ctrl && e.Key == Key.Z)
         {
             UndoOne();
             e.Handled = true;
         }
-        else if (ctrl && (e.Key == Key.Y || (e.Key == Key.Z && (Keyboard.Modifiers & ModifierKeys.Shift) == ModifierKeys.Shift)))
+        else if (ctrl && e.Key == Key.Y)
         {
             RedoOne();
             e.Handled = true;
