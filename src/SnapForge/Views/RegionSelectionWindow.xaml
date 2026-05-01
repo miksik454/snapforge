@@ -1,0 +1,65 @@
+<Window x:Class="SnapForge.Views.RegionSelectionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SnapForge — select region"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        Topmost="True"
+        ResizeMode="NoResize"
+        Cursor="Cross"
+        Focusable="True"
+        Loaded="OnLoaded"
+        KeyDown="OnKeyDown"
+        MouseLeftButtonDown="OnMouseLeftButtonDown"
+        MouseMove="OnMouseMove"
+        MouseLeftButtonUp="OnMouseLeftButtonUp"
+        MouseRightButtonDown="OnMouseRightButtonDown">
+
+    <Grid x:Name="Root">
+        <!-- Pre-rendered desktop snapshot so the overlay shows a frozen scene. -->
+        <Image x:Name="DesktopImage" Stretch="Fill" />
+
+        <!-- Dim layer with a "punched" hole around the selection. -->
+        <Canvas x:Name="DimCanvas">
+            <Path x:Name="DimMask" Fill="#80000000">
+                <Path.Data>
+                    <CombinedGeometry x:Name="DimGeometry" GeometryCombineMode="Exclude">
+                        <CombinedGeometry.Geometry1>
+                            <RectangleGeometry x:Name="FullRect" />
+                        </CombinedGeometry.Geometry1>
+                        <CombinedGeometry.Geometry2>
+                            <RectangleGeometry x:Name="HoleRect" />
+                        </CombinedGeometry.Geometry2>
+                    </CombinedGeometry>
+                </Path.Data>
+            </Path>
+        </Canvas>
+
+        <!-- Selection rectangle outline -->
+        <Canvas x:Name="OverlayCanvas">
+            <Rectangle x:Name="SelectionBorder"
+                       Stroke="#00BFFF"
+                       StrokeThickness="2"
+                       Visibility="Collapsed" />
+        </Canvas>
+
+        <!-- Coordinate readout (top-left corner of selection) -->
+        <Border x:Name="ReadoutBorder"
+                Background="#CC1F1F1F"
+                BorderBrush="#3F3F3F"
+                BorderThickness="1"
+                CornerRadius="4"
+                Padding="8,4"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Visibility="Collapsed">
+            <StackPanel Orientation="Vertical">
+                <TextBlock x:Name="ReadoutSize" Foreground="#F0F0F0" FontFamily="Consolas" FontSize="12" />
+                <TextBlock x:Name="ReadoutHint" Foreground="#A0A0A0" FontSize="11"
+                           Text="Drag to select • Esc / right-click to cancel" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
